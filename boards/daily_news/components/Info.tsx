@@ -41,7 +41,7 @@ const INFO: {
   },
   "at": {
     "minute": 0,
-    "hour": 22,
+    "hour": 7,
     "weekday": null
   }
 }

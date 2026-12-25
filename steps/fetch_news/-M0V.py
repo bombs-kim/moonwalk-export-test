@@ -1,3 +1,5 @@
+from mw_sdk import BaseModel, Config, Annotated, Literal, Ge, Le, Gt, Lt, MinLen, MaxLen, MultipleOf, connection_type, SecretConnection, BasicConnection, HmacConnection, AccountConnection, File, tables, files, boards, llm, decide, browser
+
 import html
 import re
 import uuid
@@ -7,7 +9,7 @@ from xml.etree import ElementTree
 
 import httpx
 
-STORIES = "__TABLE_ID_stories__"
+STORIES = "__TABLE_ID_news__"
 FEEDS = [
   [
     "https://feeds.bbci.co.uk/news/world/rss.xml",

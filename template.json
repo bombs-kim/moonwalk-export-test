@@ -1,25 +1,23 @@
 {
   "tables": [
     {
-      "key": "stories",
+      "key": "news",
       "name": "News",
       "columns": [
         {
-          "key": "c0",
+          "key": "headline",
           "name": "Headline",
           "type": "text",
-          "options": {},
-          "target": null
+          "options": {}
         },
         {
-          "key": "c1",
+          "key": "summary",
           "name": "Summary",
           "type": "text",
-          "options": {},
-          "target": null
+          "options": {}
         },
         {
-          "key": "c2",
+          "key": "section",
           "name": "Section",
           "type": "select",
           "options": {
@@ -45,64 +43,54 @@
                 "label": "Inbox"
               }
             ]
-          },
-          "target": null
+          }
         },
         {
-          "key": "c3",
+          "key": "source",
           "name": "Source",
           "type": "text",
-          "options": {},
-          "target": null
+          "options": {}
         },
         {
-          "key": "c4",
+          "key": "link",
           "name": "Link",
           "type": "text",
-          "options": {},
-          "target": null
+          "options": {}
         },
         {
-          "key": "c5",
+          "key": "published",
           "name": "Published",
           "type": "datetime",
-          "options": {},
-          "target": null
+          "options": {}
         }
-      ],
-      "rows": null
+      ]
     }
   ],
   "actions": [
     {
-      "key": "edition",
+      "key": "fetch_news",
       "name": "Fetch news",
-      "description": "Every morning, the newest stories from BBC and NPR into the __TABLE_NAME_stories__ table",
+      "description": "Every morning, the newest stories from BBC and NPR into the News table",
       "trigger": {
         "mode": "cron",
-        "cron": "0 22 * * *",
         "schema": {},
-        "at": null,
-        "method": null,
-        "reply": null,
-        "signature": null,
-        "secret_source": null
+        "cron": "0 7 * * *"
       },
       "structure": [
         {
-          "hash": "step",
+          "hash": "-M0V",
           "inputs": []
         }
       ],
       "steps": [
         {
-          "hash": "step",
+          "hash": "-M0V",
           "type": "code",
           "name": "Fetch the news",
-          "pseudocode": "Read the BBC World and NPR feeds, take each feed's newest 8 stories, and add the ones the __TABLE_NAME_stories__ table does not hold yet, matched by link.",
+          "pseudocode": "Read the BBC World and NPR feeds, take each feed's newest 8 stories, and add the ones the News table does not hold yet, matched by link.",
           "dependencies": null,
           "connections": [],
-          "source": "steps/edition/step.py"
+          "source": "steps/fetch_news/-M0V.py"
         }
       ]
     }
@@ -110,24 +98,27 @@
   "connections": [],
   "boards": [
     {
-      "key": "board",
+      "key": "daily_news",
       "title": "Daily News",
       "width": "medium",
       "declaration": {
         "data": {
           "front": {
-            "sql": "SELECT id, \"__C_stories__c0__\" AS headline, \"__C_stories__c1__\" AS summary, \"__C_stories__c2__\" AS section, \"__C_stories__c3__\" AS source, \"__C_stories__c4__\" AS link, \"__C_stories__c5__\" AS published FROM \"__V_stories__\" WHERE \"__C_stories__c0__\" IS NOT NULL AND \"__C_stories__c2__\" IS DISTINCT FROM 'o_inbox' ORDER BY \"__C_stories__c5__\" DESC NULLS LAST LIMIT 12",
+            "sql": "SELECT id, \"__C_news__headline__\" AS headline, \"__C_news__summary__\" AS summary, \"__C_news__section__\" AS section, \"__C_news__source__\" AS source, \"__C_news__link__\" AS link, \"__C_news__published__\" AS published FROM \"__V_news__\" WHERE \"__C_news__headline__\" IS NOT NULL AND \"__C_news__section__\" IS DISTINCT FROM 'o_inbox' ORDER BY \"__C_news__published__\" DESC NULLS LAST LIMIT 12",
+            "args": [],
             "description": "The twelve newest stories, newest first"
           },
           "inbox": {
-            "sql": "SELECT id, \"__C_stories__c0__\" AS headline, \"__C_stories__c1__\" AS summary, \"__C_stories__c2__\" AS section, \"__C_stories__c3__\" AS source, \"__C_stories__c4__\" AS link, \"__C_stories__c5__\" AS published FROM \"__V_stories__\" WHERE \"__C_stories__c0__\" IS NOT NULL AND \"__C_stories__c2__\" = 'o_inbox' ORDER BY \"__C_stories__c5__\" DESC NULLS LAST LIMIT 3",
+            "sql": "SELECT id, \"__C_news__headline__\" AS headline, \"__C_news__summary__\" AS summary, \"__C_news__section__\" AS section, \"__C_news__source__\" AS source, \"__C_news__link__\" AS link, \"__C_news__published__\" AS published FROM \"__V_news__\" WHERE \"__C_news__headline__\" IS NOT NULL AND \"__C_news__section__\" = 'o_inbox' ORDER BY \"__C_news__published__\" DESC NULLS LAST LIMIT 3",
+            "args": [],
             "description": "The three newest newsletters, newest first"
           }
-        }
+        },
+        "runs": {}
       },
-      "folder": "boards/board/",
-      "library": false,
-      "slides": null
+      "folder": "boards/daily_news/",
+      "icon": "emoji:📰"
     }
-  ]
+  ],
+  "files": []
 }
