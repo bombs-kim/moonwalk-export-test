@@ -118,7 +118,26 @@
       },
       "folder": "boards/daily_news/",
       "icon": "emoji:📰"
+    },
+    {
+      "key": "intro_film",
+      "title": "Intro film",
+      "width": "medium",
+      "declaration": {
+        "data": {},
+        "runs": {}
+      },
+      "folder": "boards/intro_film/"
     }
   ],
-  "files": []
+  "files": [
+    {
+      "path": "Public/intro.mp4",
+      "size": 37748736,
+      "entry": "files/0",
+      "boards": [
+        "intro_film"
+      ]
+    }
+  ]
 }
