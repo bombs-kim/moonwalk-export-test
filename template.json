@@ -1,0 +1,133 @@
+{
+  "tables": [
+    {
+      "key": "stories",
+      "name": "News",
+      "columns": [
+        {
+          "key": "c0",
+          "name": "Headline",
+          "type": "text",
+          "options": {},
+          "target": null
+        },
+        {
+          "key": "c1",
+          "name": "Summary",
+          "type": "text",
+          "options": {},
+          "target": null
+        },
+        {
+          "key": "c2",
+          "name": "Section",
+          "type": "select",
+          "options": {
+            "options": [
+              {
+                "id": "o_world",
+                "label": "World"
+              },
+              {
+                "id": "o_local",
+                "label": "U.S."
+              },
+              {
+                "id": "o_business",
+                "label": "Business"
+              },
+              {
+                "id": "o_science",
+                "label": "Science"
+              },
+              {
+                "id": "o_inbox",
+                "label": "Inbox"
+              }
+            ]
+          },
+          "target": null
+        },
+        {
+          "key": "c3",
+          "name": "Source",
+          "type": "text",
+          "options": {},
+          "target": null
+        },
+        {
+          "key": "c4",
+          "name": "Link",
+          "type": "text",
+          "options": {},
+          "target": null
+        },
+        {
+          "key": "c5",
+          "name": "Published",
+          "type": "datetime",
+          "options": {},
+          "target": null
+        }
+      ],
+      "rows": null
+    }
+  ],
+  "actions": [
+    {
+      "key": "edition",
+      "name": "Fetch news",
+      "description": "Every morning, the newest stories from BBC and NPR into the __TABLE_NAME_stories__ table",
+      "trigger": {
+        "mode": "cron",
+        "cron": "0 22 * * *",
+        "schema": {},
+        "at": null,
+        "method": null,
+        "reply": null,
+        "signature": null,
+        "secret_source": null
+      },
+      "structure": [
+        {
+          "hash": "step",
+          "inputs": []
+        }
+      ],
+      "steps": [
+        {
+          "hash": "step",
+          "type": "code",
+          "name": "Fetch the news",
+          "pseudocode": "Read the BBC World and NPR feeds, take each feed's newest 8 stories, and add the ones the __TABLE_NAME_stories__ table does not hold yet, matched by link.",
+          "dependencies": null,
+          "connections": [],
+          "source": "steps/edition/step.py"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "boards": [
+    {
+      "key": "board",
+      "title": "Daily News",
+      "width": "medium",
+      "declaration": {
+        "data": {
+          "front": {
+            "sql": "SELECT id, \"__C_stories__c0__\" AS headline, \"__C_stories__c1__\" AS summary, \"__C_stories__c2__\" AS section, \"__C_stories__c3__\" AS source, \"__C_stories__c4__\" AS link, \"__C_stories__c5__\" AS published FROM \"__V_stories__\" WHERE \"__C_stories__c0__\" IS NOT NULL AND \"__C_stories__c2__\" IS DISTINCT FROM 'o_inbox' ORDER BY \"__C_stories__c5__\" DESC NULLS LAST LIMIT 12",
+            "description": "The twelve newest stories, newest first"
+          },
+          "inbox": {
+            "sql": "SELECT id, \"__C_stories__c0__\" AS headline, \"__C_stories__c1__\" AS summary, \"__C_stories__c2__\" AS section, \"__C_stories__c3__\" AS source, \"__C_stories__c4__\" AS link, \"__C_stories__c5__\" AS published FROM \"__V_stories__\" WHERE \"__C_stories__c0__\" IS NOT NULL AND \"__C_stories__c2__\" = 'o_inbox' ORDER BY \"__C_stories__c5__\" DESC NULLS LAST LIMIT 3",
+            "description": "The three newest newsletters, newest first"
+          }
+        }
+      },
+      "folder": "boards/board/",
+      "library": false,
+      "slides": null
+    }
+  ]
+}
